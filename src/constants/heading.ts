@@ -1,6 +1,6 @@
 export const HEADING_DETAILS = {
   name: "Sawan",
-  currentCompany: "Keyshade",
+  currentCompany: "FPS",
   country: "India",
   city: "Kolkata",
 };
