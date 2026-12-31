@@ -8,7 +8,7 @@ const { staggerOrder, isIndividualTitle } = Astro.props;
 ---
 
 <div
-  class={`animate-enter ${isIndividualTitle ? `animate-enter-individual-title` : ``}`}
+  class={`animate-enter will-change-auto ${isIndividualTitle ? `animate-enter-individual-title` : ``}`}
   style={{ "--stagger": staggerOrder ?? 0 }}
 >
   <slot />
