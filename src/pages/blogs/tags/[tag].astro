@@ -1,0 +1,54 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import PostCard from "@/components/blog/PostCard.astro";
+import StagerAnimation from "@/components/StagerAnimation.astro";
+import { SITE } from "@/constants/site";
+import { getPublishedPosts, getAllTags, type Post } from "@/lib/posts";
+import { breadcrumbSchema } from "@/lib/seo";
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return getAllTags(posts).map((tag) => ({
+    params: { tag },
+    props: { tag, posts: posts.filter((post) => post.data.tags.includes(tag)) },
+  }));
+}
+
+type Props = { tag: string; posts: Post[] };
+
+const { tag, posts } = Astro.props;
+
+const jsonLd = [
+  breadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Blog", path: "/blogs" },
+    { name: `#${tag}`, path: `/blogs/tags/${tag}` },
+  ]),
+];
+---
+
+<Layout
+  seo={{
+    title: `#${tag} | ${SITE.name}`,
+    description: `Posts tagged “${tag}”.`,
+    jsonLd,
+  }}
+>
+  <div class="md:w-130 md:translate-x-12">
+    <StagerAnimation isIndividualTitle staggerOrder={1}>
+      <h1 class="text-dark pt-20 font-serif text-2xl antialiased md:text-4xl">
+        #{tag}
+      </h1>
+    </StagerAnimation>
+
+    <div class="mt-10 flex flex-col gap-10">
+      {
+        posts.map((post, index) => (
+          <StagerAnimation isIndividualTitle staggerOrder={index + 2}>
+            <PostCard post={post} />
+          </StagerAnimation>
+        ))
+      }
+    </div>
+  </div>
+</Layout>

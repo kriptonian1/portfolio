@@ -1,7 +1,7 @@
 ---
 import { Picture } from "astro:assets";
 import sawanImg from "../../assets/raster/sawan.png";
-import falschParkerImg from "../../assets/raster/falschparker.png";
+import swishImg from "../../assets/raster/swish.png";
 import mapImg from "../../assets/raster/map.png";
 import { HEADING_DETAILS } from "../../constants/heading";
 import StagerAnimation from "../StagerAnimation.astro";
@@ -28,14 +28,14 @@ const { city, country, currentCompany, name } = HEADING_DETAILS;
   <StagerAnimation isIndividualTitle staggerOrder={2}>
     <div class="flex items-center gap-2 md:-translate-y-4">
       <span
-        class="bg-linear-to-r from-violet-500 to-blue-500 bg-clip-text text-transparent"
+        class="bg-[linear-gradient(to_right,oklch(70.79%_0.1001_234.42)_0%,oklch(60.70%_0.1562_288.21)_12.5%,oklch(68.93%_0.2103_325.05)_25%,oklch(68.75%_0.1820_0.43)_37.5%,oklch(78.17%_0.1305_66.22)_50%,oklch(84.87%_0.1655_139.47)_63.5%,oklch(84.39%_0.1361_167.56)_76.5%,oklch(70.79%_0.1001_234.42)_88.5%)] bg-clip-text text-transparent"
       >
-        a Developer
+        a Frontend
       </span>
       <span class="text-light">at</span>
       <Picture
         loading={"eager"}
-        src={falschParkerImg}
+        src={swishImg}
         formats={["avif", "webp", "png"]}
         alt="Falsch Parker's Logo"
         draggable={false}

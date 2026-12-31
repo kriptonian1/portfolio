@@ -1,0 +1,8 @@
+---
+import { CopyButton } from "./CopyButton";
+---
+
+<div class="code-block relative">
+  <CopyButton client:visible />
+  <pre {...Astro.props}><slot /></pre>
+</div>
