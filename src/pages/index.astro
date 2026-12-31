@@ -7,9 +7,10 @@ import Layout from "../layouts/Layout.astro";
 import Separator from "../components/Separator.astro";
 import WorkExperience from "../components/sections/WorkExperience.astro";
 import Book from "../components/sections/Book.astro";
+import { websiteSchema, personSchema } from "@/lib/seo";
 ---
 
-<Layout>
+<Layout seo={{ jsonLd: [websiteSchema(), personSchema()] }}>
   <div class="md:w-130 md:translate-x-12">
     <Heading />
     <Socials />
