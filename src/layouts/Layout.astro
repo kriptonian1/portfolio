@@ -13,6 +13,7 @@ interface Props {
 }
 
 const { seo } = Astro.props;
+const currentPath = Astro.url.pathname;
 ---
 
 <!doctype html>
@@ -32,7 +33,7 @@ const { seo } = Astro.props;
     <HeadGradBlur />
     <main class="flex flex-col items-center antialiased">
       <slot />
-      <NavDocker client:idle />
+      <NavDocker currentPath={currentPath} client:idle />
       <div class="h-40"></div>
     </main>
     <FooterGradBlur />

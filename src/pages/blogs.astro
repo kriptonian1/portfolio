@@ -1,0 +1,44 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import PostCard from "@/components/blog/PostCard.astro";
+import StagerAnimation from "@/components/StagerAnimation.astro";
+import { SITE } from "@/constants/site";
+import { getPublishedPosts } from "@/lib/posts";
+
+const posts = await getPublishedPosts();
+---
+
+<Layout
+  seo={{
+    title: `Blog | ${SITE.name}`,
+    description:
+      "Writing on full-stack development, building side projects, and whatever rabbit hole I've fallen into that week.",
+  }}
+>
+  <div class="px-6 md:w-130 md:translate-x-12 md:px-0">
+    <StagerAnimation isIndividualTitle staggerOrder={1}>
+      <h1
+        class="text-dark flex flex-col pt-20 font-serif text-2xl antialiased md:text-4xl"
+      >
+        Blogs
+      </h1>
+    </StagerAnimation>
+
+    <div class="mt-10 flex flex-col gap-10">
+      {
+        posts.map((post, index) => (
+          <StagerAnimation isIndividualTitle staggerOrder={index + 2}>
+            <PostCard post={post} />
+          </StagerAnimation>
+        ))
+      }
+      {
+        posts.length === 0 && (
+          <p class="text-middle text-sm font-light">
+            No posts yet. Check back soon.
+          </p>
+        )
+      }
+    </div>
+  </div>
+</Layout>

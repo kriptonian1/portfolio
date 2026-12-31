@@ -1,0 +1,36 @@
+---
+import { cn } from "@/lib/utils";
+import type { Post } from "@/lib/posts";
+
+interface Props {
+  post: Post;
+  class?: string;
+}
+
+const { post, class: className } = Astro.props;
+const { title, description, pubDate } = post.data;
+
+const formattedDate = pubDate.toLocaleDateString("en-US", {
+  year: "numeric",
+  month: "short",
+  day: "numeric",
+});
+---
+
+<a
+  href={`/blogs/${post.id}`}
+  class={cn(
+    "group flex flex-col gap-1 before:absolute before:-inset-3",
+    className,
+  )}
+>
+  <time datetime={pubDate.toISOString()} class="text-light text-xs font-light">
+    {formattedDate}
+  </time>
+  <h2
+    class="text-dark font-serif text-lg transition group-hover:opacity-70 md:text-xl"
+  >
+    {title}
+  </h2>
+  <p class="text-middle text-sm font-light text-pretty">{description}</p>
+</a>

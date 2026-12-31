@@ -1,0 +1,102 @@
+---
+import { render, type CollectionEntry } from "astro:content";
+import LayoutBlogContent from "@/layouts/LayoutBlogContent.astro";
+import StagerAnimation from "@/components/StagerAnimation.astro";
+import Pre from "@/components/blog/Pre.astro";
+import { SITE } from "@/constants/site";
+import { getPublishedPosts } from "@/lib/posts";
+import { blogPostingSchema, breadcrumbSchema } from "@/lib/seo";
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+type Props = { post: CollectionEntry<"blog"> };
+
+const { post } = Astro.props;
+const { title, description, pubDate, updatedDate, author, tags } = post.data;
+const { Content } = await render(post);
+
+const path = `/blogs/${post.id}`;
+const ogImage = `/og/blog/${post.id}.png`;
+
+const jsonLd = [
+  blogPostingSchema({
+    title,
+    description,
+    path,
+    imagePath: ogImage,
+    publishedDate: pubDate,
+    updatedDate,
+    author,
+  }),
+  breadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Blog", path: "/blogs" },
+    { name: title, path },
+  ]),
+];
+
+const formattedDate = pubDate.toLocaleDateString("en-US", {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+});
+---
+
+<LayoutBlogContent
+  seo={{
+    title: `${title} | ${SITE.name}`,
+    description,
+    image: ogImage,
+    type: "article",
+    publishedDate: pubDate,
+    updatedDate,
+    author,
+    tags,
+    jsonLd,
+  }}
+>
+  <article
+    class="w-full px-6 md:w-130 md:translate-x-12 md:px-0"
+    transition:animate="fade"
+  >
+    <StagerAnimation isIndividualTitle staggerOrder={1}>
+      <div class="pt-5 md:pt-20">
+        <time
+          datetime={pubDate.toISOString()}
+          class="text-light text-xs font-light"
+        >
+          {formattedDate}
+        </time>
+        <h1 class="text-dark mt-2 font-serif text-2xl antialiased md:text-4xl">
+          {title}
+        </h1>
+        {
+          tags.length > 0 && (
+            <div class="mt-4 flex flex-wrap gap-3">
+              {tags.map((tag) => (
+                <a
+                  href={`/blogs/tags/${tag}`}
+                  class="text-light text-xs font-light transition hover:opacity-70"
+                >
+                  #{tag}
+                </a>
+              ))}
+            </div>
+          )
+        }
+      </div>
+    </StagerAnimation>
+
+    <StagerAnimation isIndividualTitle staggerOrder={2}>
+      <div class="post-content mt-10">
+        <Content components={{ pre: Pre }} />
+      </div>
+    </StagerAnimation>
+  </article>
+</LayoutBlogContent>

@@ -39,3 +39,51 @@
       0 3px 6px #00000030;
   }
 }
+
+@layer components {
+  .post-content {
+    @apply text-middle text-sm leading-relaxed font-light md:text-base;
+  }
+  .post-content h2 {
+    @apply text-dark mt-10 mb-3 font-serif text-xl md:text-2xl;
+  }
+  .post-content h3 {
+    @apply text-dark mt-8 mb-2 font-serif text-lg md:text-xl;
+  }
+  .post-content p {
+    @apply my-4;
+  }
+  .post-content a {
+    @apply text-dark underline underline-offset-2 hover:opacity-70;
+  }
+  .post-content ul {
+    @apply my-4 list-disc pl-6;
+  }
+  .post-content ol {
+    @apply my-4 list-decimal pl-6;
+  }
+  .post-content li {
+    @apply my-1;
+  }
+  .post-content code {
+    @apply rounded bg-black/5 px-1.5 py-0.5 font-mono text-xs;
+  }
+  .post-content pre {
+    @apply my-6 overflow-x-auto rounded-lg p-4 text-xs;
+  }
+  .post-content pre code {
+    @apply bg-transparent p-0;
+  }
+  .post-content .code-block {
+    @apply relative my-6;
+  }
+  .post-content .code-block pre {
+    @apply my-0;
+  }
+  .post-content .code-block .button {
+    @apply text-middle hover:text-dark absolute top-3 right-3 z-10 flex size-7 cursor-pointer items-center justify-center rounded-md border border-black/10 bg-white/60 backdrop-blur-sm transition-colors hover:bg-white;
+  }
+  .post-content blockquote {
+    @apply border-middle text-light my-6 border-l-2 pl-4 italic;
+  }
+}
