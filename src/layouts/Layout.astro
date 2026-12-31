@@ -4,6 +4,7 @@ import FooterGradBlur from "../components/FooterGradBlur.astro";
 import HeadGradBlur from "../components/HeadGradBlur.astro";
 import { NavDocker } from "../components/nav-docker/nav-docker";
 import Seo from "@/components/seo/Seo.astro";
+import { SITE } from "@/constants/site";
 import type { SeoProps } from "@/lib/seo";
 
 import "../styles/global.css";
@@ -27,6 +28,12 @@ const currentPath = Astro.url.pathname;
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
     <meta name="generator" content={Astro.generator} />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={SITE.name}
+      href="/rss.xml"
+    />
     <Seo {...seo} />
   </head>
   <body>
