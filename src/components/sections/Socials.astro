@@ -4,11 +4,16 @@ import StagerAnimation from "../StagerAnimation.astro";
 ---
 
 <StagerAnimation isIndividualTitle staggerOrder={4}>
-  <div class="text-middle mt-10 flex gap-x-6 font-light md:mt-0">
+  <div class="mt-10 flex gap-x-6 font-light md:mt-0">
     {
       SOCIALS.map(({ name, link }) => {
         return (
-          <a href={link} target="_blank" rel="noopener noreferrer">
+          <a
+            href={link}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-middle relative transition-opacity transition-discrete duration-200 ease-in-out before:absolute before:-inset-2 hover:opacity-60"
+          >
             {name}
           </a>
         );
