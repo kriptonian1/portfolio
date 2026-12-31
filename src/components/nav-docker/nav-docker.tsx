@@ -6,19 +6,28 @@ interface Tabs {
   name: string;
   href: string;
 }
+const tabs: Tabs[] = [
+  { name: "About", href: "/" },
+  { name: "Blogs", href: "/blogs" },
+  { name: "Resume", href: "/CV_Sawan_Bhattacharya.pdf" },
+  {
+    name: "Contact",
+    href: "mailto:sawan.bhattacharya442@gmail.com?subject=Reaching%20Out%20From%20Your%20Website",
+  },
+];
 
-export const NavDocker = () => {
-  const tabs: Tabs[] = [
-    { name: "About", href: "/" },
-    { name: "Blogs", href: "https://ui.kriptonian.xyz/" },
-    { name: "Resume", href: "/CV_Sawan_Bhattacharya.pdf" },
-    {
-      name: "Contact",
-      href: "mailto:sawan.bhattacharya442@gmail.com?subject=Reaching%20Out%20From%20Your%20Website",
-    },
-  ];
+const REJECT_REDIRECT_TABS = ["Blogs", "About", "Contact"];
+const ALLOW_LIST = ["/", "/blogs"];
+export const NavDocker = ({ currentPath }: { currentPath: string }) => {
+  const currentTab =
+    currentPath === "/"
+      ? tabs[0].name
+      : currentPath.replace("/", "")[0].toUpperCase() +
+        currentPath.replace("/", "").slice(1);
+  const [currentHoverTab, setCurrentHoverTab] = useState<string>(currentTab);
 
-  const [currentHoverTab, setCurrentHoverTab] = useState<string>(tabs[0].name);
+  const isAllowed = ALLOW_LIST.includes(currentPath);
+  if (!isAllowed) return null;
 
   return (
     <motion.nav
@@ -42,10 +51,10 @@ export const NavDocker = () => {
             className="relative transition"
             key={tab.name}
             onMouseEnter={() => setCurrentHoverTab(tab.name)}
-            onMouseLeave={() => setCurrentHoverTab(tabs[0].name)}
-            {...(tab.name !== "About" && tab.name !== "Contact"
-              ? { rel: "noopener noreferrer", target: "_blank" }
-              : {})}
+            onMouseLeave={() => setCurrentHoverTab(currentTab)}
+            {...(REJECT_REDIRECT_TABS.includes(tab.name)
+              ? {}
+              : { rel: "noopener noreferrer", target: "_blank" })}
             href={tab.href}
           >
             <AnimatedTab name={tab.name} currentTab={currentHoverTab} />
